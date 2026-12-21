@@ -7,7 +7,7 @@
 set -euo pipefail
 
 PROJECT_ID="${GCP_PROJECT:-project-cbe181a6-46e7-4c7c-8e8}"
-REGION="asia-southeast1"
+REGION="us-east1"
 
 echo "=== Initializing Google Secret Manager in $PROJECT_ID ==="
 
@@ -18,10 +18,8 @@ SECRETS=(
   "gemini-api-key:Google AI Studio / Gemini API Master Key"
   "devlab-portal-db-url:Production Postgres Database URL for Portal"
   "devlab-portal-session-secret:Session HMAC signing key for Portal Auth"
-  "finai-db-url:Neon Postgres Database URL for FinAI"
-  "orchestrai-db-url:Postgres Database URL for OrchestrAI Coordinator"
-  "orchestrai-redis-url:Redis URL for OrchestrAI PubSub and Queue"
-  "knowledgeai-db-url:Postgres/Vector Database URL for KnowledgeAI"
+  "finai-db-url:Postgres Database URL for FinAI"
+  "devlab-ai-studio-db-url:Neon Postgres Database URL for DevLab AI Studio"
 )
 
 for entry in "${SECRETS[@]}"; do

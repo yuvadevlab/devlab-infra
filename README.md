@@ -23,7 +23,7 @@ It codifies:
 ```
 ┌─────────────────────────┐          ┌─────────────────────────┐          ┌─────────────────────────┐
 │      devlab-infra       │          │         .github         │          │    Application Repos    │
-│  (Cloud Infrastructure) │          │  (CI/CD Pipeline Engine)│          │  (fin-ai, knowledge-ai) │
+│  (Cloud Infrastructure) │          │  (CI/CD Pipeline Engine)│          │  (portal, fin-ai, etc.) │
 │                         │          │                         │          │                         │
 │ • Service Catalog       ├─────────►│ • Reusable Docker Build ├─────────►│ • Product Code         │
 │ • Secret Manager (GSM)  │          │ • Reusable Cloud Run    │          │ • Multi-stage Dockerfile│
@@ -41,7 +41,7 @@ devlab-infra/
 │   └── workflows/
 │       └── ci.yml             # Actionlint, YAML parser & Python integrity CI
 ├── catalog/
-│   ├── services.yaml          # Master Service Registry (all 18+ services, compute limits, archetypes)
+│   ├── services.yaml          # Master Service Registry (services, compute limits, archetypes)
 │   └── routes.yaml            # Public domains & ingress mapping
 ├── gcp/
 │   ├── secret-manager/
@@ -62,21 +62,22 @@ devlab-infra/
 
 ## 4. Compute Archetypes
 
-Every service in the fleet is categorized into one of three compute patterns in [catalog/services.yaml](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/repos/devlab-infra/catalog/services.yaml):
+Every service in the fleet is categorized into one of three compute patterns in [catalog/services.yaml](catalog/services.yaml):
 
 | Archetype | Compute Engine | Behavior | Examples |
 | :--- | :--- | :--- | :--- |
-| **`http-api`** | Cloud Run Service | Scales 0 ↔ N instances, concurrency 80, CPU throttled | `devlab-portal-api`, `finai-api`, `knowledge-ai-api` |
-| **`websocket-server`** | Cloud Run Service | No CPU throttling, session affinity, 3600s timeout | `orchestr-ai-intelligence`, `knowledge-ai-realtime` |
-| **`background-job`** | Cloud Run Job | Runs batch/cron to completion, exits, \$0 when idle | `knowledge-ai-crawler`, `quant-ai-engine` |
+| **`http-api`** | Cloud Run Service | Scales 0 ↔ N instances, concurrency 80, CPU throttled | `devlab-portal-api`, `finai-api`, `devlab-ai-studio-api` |
+| **`websocket-server`** | Cloud Run Service | No CPU throttling, session affinity, 3600s timeout | `devlab-ai-studio-gateway` |
+| **`background-job`** | Cloud Run Job | Runs batch/cron to completion, exits, \$0 when idle | Database migrations, scheduled batch jobs |
+| **`web-frontend`** | Vercel | Next.js / Storybook static & SSR deployments | `devlab-portal-web`, `finai-web`, `devlab-ai-studio-web`, `ui-docs`, `ui-storybook` |
 
 ---
 
 ## 5. Operations & Runbooks
 
-- **Instant Rollback**: See [docs/RUNBOOK.md](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/repos/devlab-infra/docs/RUNBOOK.md) for 2-second Cloud Run traffic shifting.
-- **Port Allocation**: Consult [docs/PORT_ALLOCATION.md](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/repos/devlab-infra/docs/PORT_ALLOCATION.md) before spinning up new services.
-- **Adding a Service**: Follow the onboarding checklist in [docs/RUNBOOK.md](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/repos/devlab-infra/docs/RUNBOOK.md).
+- **Instant Rollback**: See [docs/RUNBOOK.md](docs/RUNBOOK.md) for 2-second Cloud Run traffic shifting.
+- **Port Allocation**: Consult [docs/PORT_ALLOCATION.md](docs/PORT_ALLOCATION.md) before spinning up new services.
+- **Adding a Service**: Follow the onboarding checklist in [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
 ---
 
