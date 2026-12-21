@@ -13,7 +13,7 @@ Yuva DevLab follows a **3-Tier Separation of Concerns**:
 Cloud State & Catalog         CI/CD Pipeline Engine         Product Source Code
 ├── Service Catalog           ├── reusable-docker-build     ├── fin-ai
 ├── Google Secret Manager     ├── reusable-deploy-cloudrun  ├── devlab-portal
-└── Port Registry             └── reusable-deploy-job       └── knowledge-ai
+└── Port Registry             └── reusable-deploy-job       └── devlab-ai-studio
 ```
 
 1. **`devlab-infra` (The Cloud State)**:
@@ -35,7 +35,7 @@ Cloud State & Catalog         CI/CD Pipeline Engine         Product Source Code
 Every service in the ecosystem maps to one of three compute archetypes:
 
 ### Archetype 1: Stateless HTTP APIs (`http-api`)
-- **Examples**: `devlab-portal-api`, `finai-api`, `knowledge-ai-api`
+- **Examples**: `devlab-portal-api`, `finai-api`, `devlab-ai-studio-api`
 - **Platform**: Google Cloud Run Service
 - **Characteristics**:
   - Scales 0 ↔ N instances based on request concurrency (default: 80).
@@ -44,7 +44,7 @@ Every service in the ecosystem maps to one of three compute archetypes:
   - Production (`main`) runs with `min-instances: 1` for zero cold starts.
 
 ### Archetype 2: Realtime Streaming & WebSockets (`websocket-server`)
-- **Examples**: `orchestr-ai-intelligence`, `knowledge-ai-realtime`
+- **Examples**: `devlab-ai-studio-gateway`
 - **Platform**: Google Cloud Run Service (Long-lived mode)
 - **Characteristics**:
   - `--cpu-throttling` is disabled (CPU is always allocated).
@@ -52,7 +52,7 @@ Every service in the ecosystem maps to one of three compute archetypes:
   - Request timeout is extended up to 3600 seconds.
 
 ### Archetype 3: Batch Crawlers, Scrapers & Jobs (`background-job`)
-- **Examples**: `knowledge-ai-crawler`, `quant-ai-engine`, database migrations
+- **Examples**: Database migrations, scheduled batch jobs
 - **Platform**: Google Cloud Run Jobs (NOT Services)
 - **Characteristics**:
   - Run to completion and terminate immediately.

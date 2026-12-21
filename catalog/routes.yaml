@@ -11,33 +11,43 @@ routing:
   # ─── Production Ingress ─────────────────────────────────────────────────────
   production:
     frontend:
-      devlab-portal: "https://devlab-portal.vercel.app"
-      fin-ai: "https://fin-ai.vercel.app"
-      orchestr-ai: "https://orchestr-ai.vercel.app"
-      devlab-logs: "https://devlab-logs.vercel.app"
+      devlab-portal: "https://portal-yuvadevlab.vercel.app"
+      fin-ai: "https://fin-ai-yuvadevlab.vercel.app"
+      devlab-ai-studio: "https://ai-studio-yuvadevlab.vercel.app"
+      ui-docs: "https://ui-docs-yuvadevlab.vercel.app"
+      ui-storybook: "https://ui-storybook-yuvadevlab.vercel.app"
     apis:
       devlab-portal-api:
-        cloud_run_url: "https://devlab-portal-api-293436328335.asia-southeast1.run.app"
-        custom_domain: "https://api.devlab.com/portal"
+        cloud_run_url: "https://devlab-portal-api-293436328335.us-east1.run.app"
         health_check: "/api/health"
       finai-api:
-        cloud_run_url: "https://finai-api-293436328335.asia-southeast1.run.app"
-        custom_domain: "https://api.devlab.com/fin"
+        cloud_run_url: "https://finai-api-293436328335.us-east1.run.app"
         health_check: "/api/v1/health"
-      orchestr-ai-api:
-        cloud_run_url: "https://orchestr-ai-api-293436328335.asia-southeast1.run.app"
-        custom_domain: "https://api.devlab.com/orchestr"
+      devlab-ai-studio-api:
+        cloud_run_url: "https://devlab-ai-studio-api-293436328335.us-east1.run.app"
+        health_check: "/api/v1/health"
+      devlab-ai-studio-gateway:
+        cloud_run_url: "https://devlab-ai-studio-gateway-293436328335.us-east1.run.app"
         health_check: "/api/v1/health"
 
-  # ─── Development Ingress ────────────────────────────────────────────────────
+  # ─── Development / Staging Ingress ──────────────────────────────────────────
   development:
     frontend:
-      devlab-portal: "https://devlab-portal-dev.vercel.app"
-      fin-ai: "https://fin-ai-dev.vercel.app"
+      devlab-portal: "https://portal-staging-yuvadevlab.vercel.app"
+      fin-ai: "https://fin-ai-staging-yuvadevlab.vercel.app"
+      devlab-ai-studio: "https://ai-studio-staging-yuvadevlab.vercel.app"
+      ui-docs: "https://ui-docs-staging-yuvadevlab.vercel.app"
+      ui-storybook: "https://ui-storybook-staging-yuvadevlab.vercel.app"
     apis:
       devlab-portal-api:
-        cloud_run_url: "https://devlab-portal-api-dev-293436328335.asia-southeast1.run.app"
+        cloud_run_url: "https://devlab-portal-api-staging-293436328335.us-east1.run.app"
         health_check: "/api/health"
       finai-api:
-        cloud_run_url: "https://finai-api-dev-293436328335.asia-southeast1.run.app"
+        cloud_run_url: "https://finai-api-staging-293436328335.us-east1.run.app"
+        health_check: "/api/v1/health"
+      devlab-ai-studio-api:
+        cloud_run_url: "https://devlab-ai-studio-api-staging-293436328335.us-east1.run.app"
+        health_check: "/api/v1/health"
+      devlab-ai-studio-gateway:
+        cloud_run_url: "https://devlab-ai-studio-gateway-staging-293436328335.us-east1.run.app"
         health_check: "/api/v1/health"
