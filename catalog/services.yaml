@@ -157,3 +157,31 @@ services:
     port: 6005
     provider: "vercel"
     description: "Yuva DevLab Design System Storybook showcase"
+
+  # ─── QuantAI Platform ───────────────────────────────────────────────────────
+  - id: "quant-ai-web"
+    app: "quant-ai"
+    archetype: "web-frontend"
+    port: 3003
+    provider: "vercel"
+    description: "QuantAI market intelligence, options analytics, and research web frontend"
+
+  - id: "quant-ai-api"
+    app: "quant-ai"
+    archetype: "http-api"
+    runtime: "node-24"
+    port: 4003
+    dockerfile: "Dockerfile.api"
+    description: "QuantAI REST/SSE API, immutable prediction ledger, ingestion, and read-only MCP server"
+
+  - id: "quant-ai-engine"
+    app: "quant-ai"
+    archetype: "http-api"
+    runtime: "python-3.12"
+    port: 8003
+    dockerfile: "services/quant-engine/Dockerfile"
+    description: "QuantAI Python compute engine (indicators, SMC/structure, Black-76 options, backtesting)"
+    compute:
+      prod:
+        cpu: 2
+        memory: "4Gi"
