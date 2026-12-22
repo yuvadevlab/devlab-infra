@@ -11,13 +11,13 @@ Yuva DevLab follows a **3-Tier Separation of Concerns**:
 ```
 [Tier 1: devlab-infra]         [Tier 2: .github]             [Tier 3: App Repos]
 Cloud State & Catalog         CI/CD Pipeline Engine         Product Source Code
-├── Service Catalog           ├── reusable-docker-build     ├── fin-ai
-├── Google Secret Manager     ├── reusable-deploy-cloudrun  ├── devlab-portal
-└── Port Registry             └── reusable-deploy-job       └── devlab-ai-studio
+├── Service Catalog           ├── reusable-deploy-cloudrun  ├── fin-ai
+├── Port Registry             ├── reusable-promote-cloudrun ├── devlab-portal
+└── GCP Provisioning / DR     └── reusable-{deploy,promote}-vercel └── devlab-ai-studio
 ```
 
 1. **`devlab-infra` (The Cloud State)**:
-   - Owns the declarative service catalog, port allocations, and Google Secret Manager (GSM) integration.
+   - Owns the declarative service catalog, port allocations, runbooks, and GCP provisioning/DR scripts.
    - It answers: *"What services exist and what are their resource allocations?"*
 
 2. **`.github` (The CI/CD Engine)**:
@@ -61,12 +61,12 @@ Every service in the ecosystem maps to one of three compute archetypes:
 
 ---
 
-## 3. Secret Management via Google Secret Manager (GSM)
+## 3. Secret Management via Infisical Cloud
 
-Raw database strings and cryptographic seeds are **never** committed to Git, passed via plain-text environment variables, or stored redundantly across 20 GitHub repositories.
+Raw database strings and cryptographic keys are **never** committed to Git or duplicated across GitHub repositories.
 
-1. Secrets are stored centrally in **Google Secret Manager**.
-2. Cloud Run instances are granted `roles/secretmanager.secretAccessor`.
-3. Workflows mount secrets by reference:
-   `--set-secrets=DATABASE_URL=finai-db-url:latest`
-4. Rotating a secret in GSM updates running containers without triggering a code rebuild.
+1. Runtime secrets (`dev`, `staging`, `prod`) are stored centrally in **Infisical Cloud (US Region)** under `/api`, `/gateway`, `/engine`, and `/web`.
+2. Local dev uses `.infisical.json` + `infisical run --env=dev --path=/api -- ...`.
+3. CI/CD workflows in `yuvadevlab/.github` fetch `staging`/`prod` secrets at deploy time via `Infisical/secrets-action@v1.0.18` using Universal Auth (`INFISICAL_CLIENT_ID`, `INFISICAL_CLIENT_SECRET`).
+4. Rotating a secret in Infisical takes effect on the next deploy/promotion without changing any repository config.
+5. `gcp/secret-manager/` is retained only for optional GCP-native keys or disaster-recovery provisioning.

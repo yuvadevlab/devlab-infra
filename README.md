@@ -13,7 +13,7 @@ Central infrastructure repository, service fleet catalog, and cloud topology aut
 It codifies:
 - **Service Catalog**: Authoritative registry of all deployable HTTP APIs, WebSocket servers, and Cloud Run Jobs across the ecosystem.
 - **Port Registry**: Strict port allocation preventing collisions during local development and multi-container environments.
-- **Secret Management**: Google Secret Manager (GSM) definitions and IAM bindings.
+- **Secret Management**: **Infisical Cloud (US Region)** is the runtime single source of truth (injected in CI via `Infisical/secrets-action@v1.0.18`). `gcp/secret-manager/` holds legacy/optional GCP Secret Manager catalog and disaster-recovery provisioning scripts.
 - **Ingress & Routing**: Custom domain mappings, health check paths, and load balancer rules.
 
 ---
@@ -25,9 +25,9 @@ It codifies:
 │      devlab-infra       │          │         .github         │          │    Application Repos    │
 │  (Cloud Infrastructure) │          │  (CI/CD Pipeline Engine)│          │  (portal, fin-ai, etc.) │
 │                         │          │                         │          │                         │
-│ • Service Catalog       ├─────────►│ • Reusable Docker Build ├─────────►│ • Product Code         │
-│ • Secret Manager (GSM)  │          │ • Reusable Cloud Run    │          │ • Multi-stage Dockerfile│
-│ • Port Allocation Table │          │ • Quality Gate Linter   │          │ • Lightweight Workflows │
+│ • Service Catalog       ├─────────►│ • Reusable Cloud Run    ├─────────►│ • Product Code         │
+│ • Port Allocation Table │          │ • Reusable Promote Prod │          │ • Multi-stage Dockerfile│
+│ • GCP DR / Provisioning │          │ • Reusable Vercel Build │          │ • Thin Caller Workflows│
 └─────────────────────────┘          └─────────────────────────┘          └─────────────────────────┘
 ```
 

@@ -37,21 +37,17 @@ When adding a new service:
    - Open [PORT_ALLOCATION.md](PORT_ALLOCATION.md) and claim an unallocated port number in the proper range.
 2. **Register in Catalog**:
    - Add the service specification to [catalog/services.yaml](../catalog/services.yaml) with its archetype, compute limits, and required secrets.
-3. **Provision Secrets in GSM**:
-   - Add required database or third-party API keys to [gcp/secret-manager/secrets-catalog.yaml](../gcp/secret-manager/secrets-catalog.yaml) and create them in Google Secret Manager.
-4. **Wire the Workflow**:
-   - In the application repository, create `.github/workflows/deploy.yml` calling `yuvadevlab/.github/.github/workflows/reusable-deploy-cloudrun.yml@main`.
+3. **Configure Secrets in Infisical**:
+   - Create/update the project in **Infisical Cloud (US Region)** with `dev`, `staging`, and `prod` environments (`/api`, `/gateway`, `/engine`, `/web`).
+   - Grant the `github-actions-ci` Machine Identity read-only (`Viewer`) access and commit `.infisical.json` to the app repository.
+4. **Wire Thin Caller Workflows**:
+   - In the application repository, add `deploy-api.yml` calling `yuvadevlab/.github/.github/workflows/reusable-deploy-cloudrun.yml@main` and `promote-prod.yml` calling `reusable-promote-cloudrun.yml@main`.
+   - For Vercel frontends, add `deploy-web.yml` (`reusable-deploy-vercel.yml@main`) and `promote-web.yml` (`reusable-promote-vercel.yml@main`).
 
 ---
 
-## 3. Rotating Secrets in Google Secret Manager
+## 3. Rotating Secrets in Infisical
 
-1. Open Google Secret Manager in the GCP Console (or use `gcloud`):
-   ```bash
-   echo -n "new-super-secret-database-url" | gcloud secrets versions add finai-db-url --data-file=-
-   ```
-2. Cloud Run services referencing `finai-db-url:latest` will automatically pick up the new secret version on next container startup.
-3. To trigger an immediate rolling restart of all active instances without rebuilding the image:
-   ```bash
-   gcloud run services update finai-api --region=us-east1
-   ```
+1. Update the secret value in **Infisical Cloud** under the target project, environment (`staging` or `prod`), and path (`/api`, `/gateway`, `/engine`, `/web`).
+2. Re-run the service's Staging deploy or manual **`promote-prod.yml`** workflow so Cloud Run receives the updated value (no image rebuild required for `promote-prod.yml`).
+3. For local development, `infisical run` picks up the rotated value automatically on the next restart.
