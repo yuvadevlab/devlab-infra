@@ -21,20 +21,23 @@ To avoid collisions during parallel local development and multi-container enviro
 | **`3000`** | `devlab-portal-web` | `devlab-portal` | Node 24 | Web Frontend |
 | **`3001`** | `finai-web` | `fin-ai` | Node 24 | Web Frontend |
 | **`3002`** | `devlab-ai-studio-web` | `devlab-ai-studio` | Node 24 | Web Frontend |
+| **`3003`** | `quant-ai-web` | `quant-ai` | Node 24 | Web Frontend |
 | **`3030`** | `ui-docs` | `devlab-shared` | Node 24 | Web Frontend |
 | **`4000`** | `devlab-portal-api` | `devlab-portal` | Node 24 | HTTP API |
 | **`4001`** | `finai-api` | `fin-ai` | Node 24 | HTTP API |
 | **`4002`** | `devlab-ai-studio-api` | `devlab-ai-studio` | Node 24 | HTTP API |
+| **`4003`** | `quant-ai-api` | `quant-ai` | Node 24 | HTTP API |
 | **`6005`** | `ui-storybook` | `devlab-shared` | Node 24 | Web Frontend |
 | **`8002`** | `devlab-ai-studio-gateway` | `devlab-ai-studio` | Node 24 | WebSocket / SSE Gateway |
+| **`8003`** | `quant-ai-engine` | `quant-ai` | Python 3.12 | HTTP API / Compute Engine |
 
 ---
 
 ## 3. Next Available Ports
 
-- **Web Frontend:** `:3003`
-- **Core Backend API:** `:4003`
-- **Gateway / Python Engine:** `:8003`
+- **Web Frontend:** `:3004`
+- **Core Backend API:** `:4004`
+- **Gateway / Python Engine:** `:8004`
 
 ---
 
