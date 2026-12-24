@@ -2,13 +2,9 @@
 
 [![CI](https://github.com/yuvadevlab/devlab-infra/actions/workflows/ci.yml/badge.svg)](https://github.com/yuvadevlab/devlab-infra/actions/workflows/ci.yml)
 
-Central infrastructure repository, service fleet catalog, and cloud topology authority for the **Yuva DevLab Ecosystem**.
+## About
 
----
-
-## 1. Overview
-
-`devlab-infra` is the central infrastructure repository, service fleet catalog, and cloud topology authority for the **Yuva DevLab Ecosystem**. 
+`devlab-infra` is the central infrastructure repository, service fleet catalog, and cloud topology authority for the **Yuva DevLab Ecosystem**. It keeps service definitions, local port assignments, ingress routes, and infrastructure operations guidance in one place.
 
 It codifies:
 - **Service Catalog**: Authoritative registry of all deployable HTTP APIs, WebSocket servers, and Cloud Run Jobs across the ecosystem.
@@ -18,7 +14,7 @@ It codifies:
 
 ---
 
-## 2. The 3-Tier Ecosystem Architecture
+## Architecture
 
 ```
 ┌─────────────────────────┐          ┌─────────────────────────┐          ┌─────────────────────────┐
@@ -33,7 +29,7 @@ It codifies:
 
 ---
 
-## 3. Directory Layout
+## Directory Layout
 
 ```
 devlab-infra/
@@ -60,7 +56,7 @@ devlab-infra/
 
 ---
 
-## 4. Compute Archetypes
+## Compute Archetypes
 
 Every service in the fleet is categorized into one of three compute patterns in [catalog/services.yaml](catalog/services.yaml):
 
@@ -73,7 +69,7 @@ Every service in the fleet is categorized into one of three compute patterns in 
 
 ---
 
-## 5. Operations & Runbooks
+## Operations & Runbooks
 
 - **Instant Rollback**: See [docs/RUNBOOK.md](docs/RUNBOOK.md) for 2-second Cloud Run traffic shifting.
 - **Port Allocation**: Consult [docs/PORT_ALLOCATION.md](docs/PORT_ALLOCATION.md) before spinning up new services.
@@ -81,10 +77,15 @@ Every service in the fleet is categorized into one of three compute patterns in 
 
 ---
 
-## 6. Local Validation
+## Local Validation
 
 To validate the catalog before opening a pull request:
 
 ```bash
 python3 scripts/validate.py
 ```
+
+## Governance
+
+- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT License](LICENSE)
+- [Repository engineering rules](AGENTS.md)
