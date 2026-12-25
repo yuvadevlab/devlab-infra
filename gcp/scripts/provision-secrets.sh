@@ -18,7 +18,7 @@ SECRETS=(
   "gemini-api-key:Google AI Studio / Gemini API Master Key"
   "devlab-portal-db-url:Production Postgres Database URL for Portal"
   "devlab-portal-session-secret:Session HMAC signing key for Portal Auth"
-  "finai-db-url:Postgres Database URL for FinAI"
+  "fin-ai-db-url:Postgres Database URL for FinAI"
   "devlab-ai-studio-db-url:Neon Postgres Database URL for DevLab AI Studio"
 )
 

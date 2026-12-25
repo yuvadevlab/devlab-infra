@@ -20,8 +20,8 @@ routing:
       devlab-portal-api:
         cloud_run_url: "https://devlab-portal-api-293436328335.us-east1.run.app"
         health_check: "/api/health"
-      finai-api:
-        cloud_run_url: "https://finai-api-293436328335.us-east1.run.app"
+      fin-ai-api:
+        cloud_run_url: "https://fin-ai-api-293436328335.us-east1.run.app"
         health_check: "/api/v1/health"
       devlab-ai-studio-api:
         cloud_run_url: "https://devlab-ai-studio-api-293436328335.us-east1.run.app"
@@ -42,8 +42,8 @@ routing:
       devlab-portal-api:
         cloud_run_url: "https://devlab-portal-api-staging-293436328335.us-east1.run.app"
         health_check: "/api/health"
-      finai-api:
-        cloud_run_url: "https://finai-api-staging-293436328335.us-east1.run.app"
+      fin-ai-api:
+        cloud_run_url: "https://fin-ai-api-staging-293436328335.us-east1.run.app"
         health_check: "/api/v1/health"
       devlab-ai-studio-api:
         cloud_run_url: "https://devlab-ai-studio-api-staging-293436328335.us-east1.run.app"

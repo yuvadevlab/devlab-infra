@@ -62,10 +62,10 @@ Every service in the fleet is categorized into one of three compute patterns in 
 
 | Archetype | Compute Engine | Behavior | Examples |
 | :--- | :--- | :--- | :--- |
-| **`http-api`** | Cloud Run Service | Scales 0 ↔ N instances, concurrency 80, CPU throttled | `devlab-portal-api`, `finai-api`, `devlab-ai-studio-api` |
+| **`http-api`** | Cloud Run Service | Scales 0 ↔ N instances, concurrency 80, CPU throttled | `devlab-portal-api`, `fin-ai-api`, `devlab-ai-studio-api` |
 | **`websocket-server`** | Cloud Run Service | No CPU throttling, session affinity, 3600s timeout | `devlab-ai-studio-gateway` |
 | **`background-job`** | Cloud Run Job | Runs batch/cron to completion, exits, \$0 when idle | Database migrations, scheduled batch jobs |
-| **`web-frontend`** | Vercel | Next.js / Storybook static & SSR deployments | `devlab-portal-web`, `finai-web`, `devlab-ai-studio-web`, `ui-docs`, `ui-storybook` |
+| **`web-frontend`** | Vercel | Next.js / Storybook static & SSR deployments | `devlab-portal-web`, `fin-ai-web`, `devlab-ai-studio-web`, `ui-docs`, `ui-storybook` |
 
 ---
 

@@ -35,7 +35,7 @@ Cloud State & Catalog         CI/CD Pipeline Engine         Product Source Code
 Every service in the ecosystem maps to one of three compute archetypes:
 
 ### Archetype 1: Stateless HTTP APIs (`http-api`)
-- **Examples**: `devlab-portal-api`, `finai-api`, `devlab-ai-studio-api`
+- **Examples**: `devlab-portal-api`, `fin-ai-api`, `devlab-ai-studio-api`
 - **Platform**: Google Cloud Run Service
 - **Characteristics**:
   - Scales 0 ↔ N instances based on request concurrency (default: 80).

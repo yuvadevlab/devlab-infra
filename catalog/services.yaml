@@ -52,7 +52,7 @@ services:
     description: "Master navigation portal and user dashboard frontend"
 
   # ─── FinAI Platform ─────────────────────────────────────────────────────────
-  - id: "finai-api"
+  - id: "fin-ai-api"
     app: "fin-ai"
     archetype: "http-api"
     runtime: "node-24"
@@ -75,11 +75,11 @@ services:
         cpu_boost: true
     secrets:
       - env_var: "DATABASE_URL"
-        secret_name: "finai-db-url"
+        secret_name: "fin-ai-db-url"
       - env_var: "GOOGLE_AI_STUDIO_API_KEY"
         secret_name: "gemini-api-key"
 
-  - id: "finai-web"
+  - id: "fin-ai-web"
     app: "fin-ai"
     archetype: "web-frontend"
     port: 3001

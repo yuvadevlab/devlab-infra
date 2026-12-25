@@ -11,10 +11,10 @@ Because every container is tagged with an immutable Git commit SHA (`:${GITHUB_S
 ### Option A: Shift Traffic via CLI (Instant)
 ```bash
 # List previous revisions
-gcloud run revisions list --service=finai-api --region=us-east1
+gcloud run revisions list --service=fin-ai-api --region=us-east1
 
 # Route 100% of user traffic back to the previous healthy revision
-gcloud run services update-traffic finai-api \
+gcloud run services update-traffic fin-ai-api \
   --region=us-east1 \
   --to-revisions=PREVIOUS_REVISION_NAME=100
 ```
@@ -22,8 +22,8 @@ gcloud run services update-traffic finai-api \
 ### Option B: Deploy Previous Image Tag
 ```bash
 # Deploy a known good Git SHA image
-gcloud run deploy finai-api \
-  --image=us-east1-docker.pkg.dev/project-cbe181a6-46e7-4c7c-8e8/cloud-run-source-deploy/finai-api:<GOOD_COMMIT_SHA> \
+gcloud run deploy fin-ai-api \
+  --image=us-east1-docker.pkg.dev/project-cbe181a6-46e7-4c7c-8e8/cloud-run-source-deploy/fin-ai-api:<GOOD_COMMIT_SHA> \
   --region=us-east1
 ```
 
