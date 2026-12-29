@@ -21,7 +21,7 @@ services:
     app: "devlab-portal"
     archetype: "http-api"
     runtime: "node-24"
-    port: 4000
+    port: 4001
     dockerfile: "Dockerfile.api"
     description: "Central authentication, RS256 OIDC/JWKS, RBAC, SSO, and app registry API"
     compute:
@@ -47,7 +47,7 @@ services:
   - id: "devlab-portal-web"
     app: "devlab-portal"
     archetype: "web-frontend"
-    port: 3000
+    port: 3001
     provider: "vercel"
     description: "Master navigation portal and user dashboard frontend"
 
@@ -56,7 +56,7 @@ services:
     app: "fin-ai"
     archetype: "http-api"
     runtime: "node-24"
-    port: 4001
+    port: 4003
     dockerfile: "Dockerfile.api"
     description: "Autonomous personal finance, transaction intelligence, and AI advisory API"
     compute:
@@ -82,7 +82,7 @@ services:
   - id: "finai-web"
     app: "fin-ai"
     archetype: "web-frontend"
-    port: 3001
+    port: 3003
     provider: "vercel"
     description: "Personal finance web application frontend"
 
@@ -147,13 +147,13 @@ services:
   - id: "ui-docs"
     app: "devlab-shared"
     archetype: "web-frontend"
-    port: 3030
+    port: 3050
     provider: "vercel"
     description: "Yuva DevLab Design System documentation site"
 
   - id: "ui-storybook"
     app: "devlab-shared"
     archetype: "web-frontend"
-    port: 6005
+    port: 6050
     provider: "vercel"
     description: "Yuva DevLab Design System Storybook showcase"
