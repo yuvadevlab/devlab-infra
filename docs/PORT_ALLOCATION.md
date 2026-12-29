@@ -4,40 +4,36 @@ Canonical port registry for all local development servers, container bindings, a
 
 ---
 
-## 1. Port Allocation Strategy
+## 1. Slot-Based Allocation Formula
 
-To avoid collisions during parallel local development and multi-container environments:
-- **`3000 – 3099`**: Web Frontend Applications (Next.js / Vite)
-- **`4000 – 4099`**: Core Backend APIs (NestJS / Node.js)
-- **`6000 – 6099`**: Storybook & Interactive Component Showcases
-- **`8000 – 8099`**: AI Gateways & Python Quantitative Compute Services
+Every app/service is assigned a two-digit **slot (`XX`)** so all four port bands align automatically:
+
+- **`30XX`**: Web Frontend Applications & Documentation Sites (Next.js / Vite)
+- **`40XX`**: Core Backend APIs (NestJS / Node.js)
+- **`60XX`**: Storybook & Isolated Component Showcases
+- **`80XX`**: Standalone Services (e.g. AI Gateways, Compute Engines)
 
 ---
 
 ## 2. Authoritative Allocation Table
 
-| Port | Service Name | Repository | Runtime | Archetype |
-| :--- | :--- | :--- | :--- | :--- |
-| **`3000`** | `devlab-portal-web` | `devlab-portal` | Node 24 | Web Frontend |
-| **`3001`** | `finai-web` | `fin-ai` | Node 24 | Web Frontend |
-| **`3002`** | `devlab-ai-studio-web` | `devlab-ai-studio` | Node 24 | Web Frontend |
-| **`3030`** | `ui-docs` | `devlab-shared` | Node 24 | Web Frontend |
-| **`4000`** | `devlab-portal-api` | `devlab-portal` | Node 24 | HTTP API |
-| **`4001`** | `finai-api` | `fin-ai` | Node 24 | HTTP API |
-| **`4002`** | `devlab-ai-studio-api` | `devlab-ai-studio` | Node 24 | HTTP API |
-| **`6005`** | `ui-storybook` | `devlab-shared` | Node 24 | Web Frontend |
-| **`8002`** | `devlab-ai-studio-gateway` | `devlab-ai-studio` | Node 24 | WebSocket / SSE Gateway |
+| Slot | Repository | Web / Docs (`30XX`) | API (`40XX`) | Storybook (`60XX`) | Service (`80XX`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`00`** | `yuvaraj-portfolio` *(standalone)* | **`:3000`** | — | **`:6000`** | — |
+| **`01`** | `devlab-portal` | **`:3001`** | **`:4001`** | **`:6001`** | — |
+| **`02`** | `devlab-ai-studio` | **`:3002`** | **`:4002`** | **`:6002`** | **`:8002`** (`ai-gateway`) |
+| **`03`** | `fin-ai` | **`:3003`** | **`:4003`** | **`:6003`** | — |
+| **`04`** | `quant-ai` | **`:3004`** | **`:4004`** | **`:6004`** | **`:8004`** (`quant-engine`) |
+| **`50`** | `devlab-shared` *(tooling)* | **`:3050`** (`ui-docs`) | — | **`:6050`** (`ui-storybook`) | — |
 
 ---
 
-## 3. Next Available Ports
+## 3. Next Available App Slot
 
-- **Web Frontend:** `:3003`
-- **Core Backend API:** `:4003`
-- **Gateway / Python Engine:** `:8003`
+- **Slot `05`:** Web `:3005` · API `:4005` · Storybook `:6005` · Service `:8005`
 
 ---
 
 ## 4. Invariant Rule
 
-Before creating any new service or modifying local development server configuration, check this file and `catalog/services.yaml` to claim the next unallocated port number in the corresponding range.
+Before creating any new service or modifying local development server configuration, check this file and `catalog/services.yaml` to claim the next unallocated slot number (`XX`).
