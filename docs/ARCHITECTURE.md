@@ -12,7 +12,8 @@ Yuva DevLab follows a **3-Tier Separation of Concerns**:
 [Tier 1: devlab-infra]         [Tier 2: .github]             [Tier 3: App Repos]
 Cloud State & Catalog         CI/CD Pipeline Engine         Product Source Code
 ├── Service Catalog           ├── reusable-deploy-cloudrun  ├── fin-ai
-├── Port Registry             ├── reusable-promote-cloudrun ├── devlab-portal
+├── Port Registry             ├── reusable-promote-cloudrun ├── quant-ai
+│                             │                             ├── devlab-portal
 └── GCP Provisioning / DR     └── reusable-{deploy,promote}-vercel └── devlab-ai-studio
 ```
 
@@ -35,7 +36,7 @@ Cloud State & Catalog         CI/CD Pipeline Engine         Product Source Code
 Every service in the ecosystem maps to one of three compute archetypes:
 
 ### Archetype 1: Stateless HTTP APIs (`http-api`)
-- **Examples**: `devlab-portal-api`, `finai-api`, `devlab-ai-studio-api`
+- **Examples**: `devlab-portal-api`, `fin-ai-api`, `quant-ai-api`, `quant-ai-engine`, `devlab-ai-studio-api`
 - **Platform**: Google Cloud Run Service
 - **Characteristics**:
   - Scales 0 ↔ N instances based on request concurrency (default: 80).
